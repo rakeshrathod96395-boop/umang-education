@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174ea6">
+<title>ઉમંગ Education</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--blue:#174ea6;--blue2:#2563eb;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Gujarati",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#123b7a,#2563eb);color:white;padding:18px 16px 22px}
+.top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:25px;font-weight:800}.tag{font-size:13px;opacity:.9}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}
+button.secondary{background:#e8eefb;color:#173b78}button.light{background:white;color:#174ea6}
+nav{display:flex;gap:8px;overflow:auto;max-width:1050px;margin:18px auto 0;padding-bottom:3px}
+nav button{white-space:nowrap;background:#ffffff20;color:white;border:1px solid #ffffff40}
+nav button.active{background:white;color:#174ea6}
+main{max-width:1050px;margin:20px auto;padding:0 14px 40px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;grid-template-columns:1.5fr 1fr;gap:15px;align-items:center}
+h1{margin:0 0 8px;font-size:28px}h2{font-size:21px;margin:0 0 14px}p{line-height:1.65}.muted{color:var(--muted)}
+.search{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:15px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px}
+.card h3{margin:0 0 8px}.emoji{font-size:27px;margin-bottom:8px}
+.section{margin-top:25px}.hidden{display:none!important}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px;margin-top:14px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;margin:6px 0 12px;background:var(--card);color:var(--ink)}
+label{font-weight:650;font-size:14px}a{color:#2563eb;overflow-wrap:anywhere}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+footer{text-align:center;color:var(--muted);padding:22px}
+.notice{background:#fff7df;border:1px solid #f2d48a;border-radius:12px;padding:12px;color:#704d00;font-size:14px}
+body.dark{--bg:#101827;--card:#172235;--ink:#edf2fa;--muted:#a8b4c7;--line:#2c3b52}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.brand{font-size:21px}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top">
+  <div><div class="brand">📘 ઉમંગ Education</div><div class="tag">શીખો • આગળ વધો • સફળ બનો</div></div>
+  <button class="light" onclick="toggleTheme()">🌙 થીમ</button>
+ </div>
+ <nav id="nav">
+  <button class="active" onclick="showPage('home',this)">હોમ</button>
+  <button onclick="showPage('study',this)">અભ્યાસ</button>
+  <button onclick="showPage('exam',this)">પરીક્ષા</button>
+  <button onclick="showPage('scholar',this)">સ્કોલરશિપ</button>
+  <button onclick="showPage('career',this)">કરિયર</button>
+  <button onclick="showPage('account',this)">લોગિન</button>
+ </nav>
+</header>
+<main>
+<section id="home">
+ <div class="hero">
+  <div><h1>તમારા ભવિષ્યની શરૂઆત અહીંથી!</h1><p class="muted">ધોરણ 1 થી 12, કોલેજ અને ITI માટે અભ્યાસ સામગ્રી, પરીક્ષા તૈયારી અને કારકિર્દી માર્ગદર્શન.</p><button onclick="showPage('study')">અભ્યાસ શરૂ કરો</button></div>
+  <div class="card"><div class="emoji">🎓 📚 🚀</div><h3>તમારું શિક્ષણ, તમારી ઉમંગ</h3><p class="muted">ગુજરાતી ભાષામાં સરળ શૈક્ષણિક પોર્ટલ.</p></div>
+ </div>
+ <input class="search" id="searchBox" placeholder="🔎 ધોરણ, વિષય અથવા કોર્સ શોધો..." oninput="searchContent()">
+ <div class="grid">
+  <div class="card"><div class="emoji">📚</div><h3>અભ્યાસ સામગ્રી</h3><p class="muted">ધોરણ 1 થી 12 અને કોલેજ/ITI</p><button onclick="showPage('study')">ખોલો</button></div>
+  <div class="card"><div class="emoji">📝</div><h3>ઓનલાઇન પરીક્ષા</h3><p class="muted">નમૂનાના MCQ પ્રશ્નો</p><button onclick="showPage('exam')">પરીક્ષા આપો</button></div>
+  <div class="card"><div class="emoji">💰</div><h3>સ્કોલરશિપ</h3><p class="muted">સરકારી શિષ્યવૃત્તિ લિંક્સ</p><button onclick="showPage('scholar')">માહિતી</button></div>
+  <div class="card"><div class="emoji">🧭</div><h3>કરિયર માર્ગદર્શન</h3><p class="muted">આગળના અભ્યાસના વિકલ્પો</p><button onclick="showPage('career')">જુઓ</button></div>
+ </div>
+</section>
+
+<section id="study" class="hidden">
+ <h2>📚 અભ્યાસ સામગ્રી</h2><p class="muted">તમારો વિભાગ પસંદ કરો. અહીં આપેલા વિષયો નમૂના છે; પાઠ્યપુસ્તકની PDF લિંક્સ એડમિન દ્વારા ઉમેરવાની રહેશે.</p>
+ <div class="grid" id="studyCards">
+  <div class="card searchable"><h3>🏫 ધોરણ 1 થી 5</h3><p>ગુજરાતી, ગણિત, પર્યાવરણ</p><button onclick="showDetail('પ્રાથમિક વિભાગ','ગુજરાતી • ગણિત • પર્યાવરણ અભ્યાસ')">વિગત</button></div>
+  <div class="card searchable"><h3>🏫 ધોરણ 6 થી 8</h3><p>ગુજરાતી, અંગ્રેજી, ગણિત, વિજ્ઞાન, સામાજિક વિજ્ઞાન</p><button onclick="showDetail('માધ્યમિક પૂર્વ વિભાગ','ગુજરાતી • અંગ્રેજી • ગણિત • વિજ્ઞાન • સામાજિક વિજ્ઞાન')">વિગત</button></div>
+  <div class="card searchable"><h3>🎒 ધોરણ 9 થી 10</h3><p>ગુજરાતી, અંગ્રેજી, ગણિત, વિજ્ઞાન, સામાજિક વિજ્ઞાન</p><button onclick="showDetail('ધોરણ 9-10','પાઠ્યક્રમ, નોંધો અને પ્રેક્ટિસ પ્રશ્નો')">વિગત</button></div>
+  <div class="card searchable"><h3>🎓 ધોરણ 11 થી 12</h3><p>Arts • Commerce • Science</p><button onclick="showDetail('ધોરણ 11-12','Arts • Commerce • Science')">વિગત</button></div>
+  <div class="card searchable"><h3>🏛️ કોલેજ</h3><p>BA, B.Com, B.Sc, BCA, BBA, B.Ed, MA, MBA</p><button onclick="showDetail('કોલેજ કોર્સ','BA • B.Com • B.Sc • BCA • BBA • B.Ed • MA • MBA')">વિગત</button></div>
+  <div class="card searchable"><h3>🛠️ ITI</h3><p>HSI, Electrician, Fitter, COPA, Welder</p><button onclick="showDetail('ITI ટ્રેડ','HSI • Electrician • Fitter • COPA • Welder • Diesel Mechanic')">વિગત</button></div>
+ </div>
+ <div id="detail" class="panel hidden"></div>
+ <div class="panel"><h3>📎 અભ્યાસ લિંક્સ / સામગ્રી</h3><div id="materialsList" class="muted">હાલ કોઈ સામગ્રી ઉમેરવામાં આવી નથી.</div></div>
+</section>
+
+<section id="exam" class="hidden">
+ <h2>📝 સામાન્ય જ્ઞાન ક્વિઝ</h2><div class="panel">
+ <p id="question">ભારતની રાજધાની કઈ છે?</p>
+ <div id="answers" class="grid">
+  <button class="secondary" onclick="answer(0)">મુંબઈ</button><button class="secondary" onclick="answer(1)">નવી દિલ્હી</button><button class="secondary" onclick="answer(2)">અમદાવાદ</button>
+ </div><p id="result" class="muted"></p><button onclick="nextQuestion()">આગળનો પ્રશ્ન</button>
+ </div>
+</section>
+
+<section id="scholar" class="hidden">
+ <h2>💰 સ્કોલરશિપ માહિતી</h2>
+ <div class="panel"><h3>Digital Gujarat</h3><p class="muted">ગુજરાતની વિવિધ શિષ્યવૃત્તિ યોજનાઓ માટે સત્તાવાર પોર્ટલ.</p><a href="https://www.digitalgujarat.gov.in/" target="_blank" rel="noopener">Digital Gujarat ખોલો ↗</a></div>
+ <div class="panel"><h3>National Scholarship Portal</h3><p class="muted">કેન્દ્ર સરકારની શિષ્યવૃત્તિ યોજનાઓની માહિતી.</p><a href="https://scholarships.gov.in/" target="_blank" rel="noopener">NSP ખોલો ↗</a></div>
+ <p class="notice">અરજી કરતા પહેલાં સત્તાવાર પોર્ટલ પર લાયકાત, છેલ્લી તારીખ અને જરૂરી દસ્તાવેજો ચકાસો.</p>
+</section>
+
+<section id="career" class="hidden">
+ <h2>🧭 કરિયર માર્ગદર્શન</h2><div class="grid">
+ <div class="card"><h3>ધોરણ 10 પછી</h3><p>ધોરણ 11-12, ITI, Diploma જેવા વિકલ્પો વિશે જાણો.</p></div>
+ <div class="card"><h3>ધોરણ 12 પછી</h3><p>BA, B.Com, B.Sc, BCA, BBA, વિવિધ ડિપ્લોમા અને પ્રવેશ પરીક્ષાઓ.</p></div>
+ <div class="card"><h3>ITI પછી</h3><p>ટ્રેડ પ્રમાણે એપ્રેન્ટિસશિપ, નોકરી અને આગળના અભ્યાસની માહિતી મેળવો.</p></div>
+ </div>
+</section>
+
+<section id="account" class="hidden">
+ <h2>👤 વિદ્યાર્થી / એડમિન લોગિન</h2>
+ <div class="grid">
+  <div class="panel"><h3>વિદ્યાર્થી નોંધણી / લોગિન</h3><label>નામ</label><input id="studentName" placeholder="તમારું નામ"><label>પાસવર્ડ</label><input id="studentPass" type="password" placeholder="ડેમો પાસવર્ડ"><button onclick="studentLogin()">પ્રવેશ કરો</button><p id="studentMsg" class="muted"></p></div>
+  <div class="panel"><h3>એડમિન ડેમો લોગિન</h3><label>યુઝરનેમ</label><input id="adminUser" placeholder="admin"><label>પાસવર્ડ</label><input id="adminPass" type="password" placeholder="ડેમો પાસવર્ડ"><button onclick="adminLogin()">એડમિન પ્રવેશ</button><p id="adminMsg" class="muted"></p></div>
+ </div>
+ <div id="adminPanel" class="panel hidden"><h3>⚙️ એડમિન પેનલ — સામગ્રી ઉમેરો</h3><label>સામગ્રીનું નામ</label><input id="matTitle" placeholder="ઉદાહરણ: HSI નોટ્સ"><label>લિંક (URL)</label><input id="matUrl" placeholder="https://..."><label>વિગત</label><textarea id="matDesc" placeholder="સામગ્રી વિશે ટૂંકી માહિતી"></textarea><button onclick="addMaterial()">સામગ્રી ઉમેરો</button><button class="secondary" onclick="logout()">લોગઆઉટ</button></div>
+</section>
+</main>
+<footer>© 2026 ઉમંગ Education • શીખો અને આગળ વધો</footer>
+<script>
+const pages=['home','study','exam','scholar','career','account'];
+function showPage(id,btn){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+function toggleTheme(){document.body.classList.toggle('dark');}
+function showDetail(title,desc){let d=document.getElementById('detail');d.classList.remove('hidden');d.innerHTML='<h3>'+safe(title)+'</h3><p>'+safe(desc)+'</p><p class="muted">સામગ્રીની લિંક્સ ટૂંક સમયમાં અહીં ઉમેરવામાં આવશે.</p>';}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function searchContent(){let q=document.getElementById('searchBox').value.toLowerCase();if(q)showPage('study');document.querySelectorAll('.searchable').forEach(x=>x.classList.toggle('hidden',!x.innerText.toLowerCase().includes(q)));}
+let questions=[{q:'ભારતની રાજધાની કઈ છે?',a:['મુંબઈ','નવી દિલ્હી','અમદાવાદ'],c:1},{q:'ગુજરાતની રાજધાની કઈ છે?',a:['સુરત','રાજકોટ','ગાંધીનગર'],c:2},{q:'ભારતનું રાષ્ટ્રીય પ્રાણી કયું છે?',a:['વાઘ','સિંહ','હાથી'],c:0}];let qi=0;
+function renderQ(){let q=questions[qi];document.getElementById('question').innerText=q.q;document.getElementById('answers').innerHTML=q.a.map((a,i)=>'<button class="secondary" onclick="answer('+i+')">'+a+'</button>').join('');document.getElementById('result').innerText='';}
+function answer(i){let q=questions[qi];document.getElementById('result').innerText=i===q.c?'સાચો જવાબ! 🎉':'ખોટો જવાબ. સાચો જવાબ: '+q.a[q.c];}
+function nextQuestion(){qi=(qi+1)%questions.length;renderQ();}
+function getMaterials(){try{return JSON.parse(localStorage.getItem('umangMaterials')||'[]')}catch(e){return[]}}
+function drawMaterials(){let m=getMaterials(),el=document.getElementById('materialsList');el.innerHTML=m.length?m.map((x,i)=>'<div class="item"><b>'+safe(x.title)+'</b><p>'+safe(x.desc)+'</p><a href="'+safe(x.url)+'" target="_blank" rel="noopener">સામગ્રી ખોલો ↗</a></div>').join(''):'હાલ કોઈ સામગ્રી ઉમેરવામાં આવી નથી.';}
+function studentLogin(){let n=document.getElementById('studentName').value.trim(),p=document.getElementById('studentPass').value;if(!n||!p){document.getElementById('studentMsg').innerText='નામ અને પાસવર્ડ લખો.';return;}document.getElementById('studentMsg').innerText='નમસ્તે '+n+'! ડેમો લોગિન સફળ. અભ્યાસ વિભાગ ખોલો.';}
+function adminLogin(){let u=document.getElementById('adminUser').value,p=document.getElementById('adminPass').value;if(u==='admin'&&p==='Umang@2026'){document.getElementById('adminPanel').classList.remove('hidden');document.getElementById('adminMsg').innerText='એડમિન ડેમો લોગિન સફળ.';}else document.getElementById('adminMsg').innerText='યુઝરનેમ અથવા પાસવર્ડ ખોટો છે.';}
+function addMaterial(){let title=document.getElementById('matTitle').value.trim(),url=document.getElementById('matUrl').value.trim(),desc=document.getElementById('matDesc').value.trim();if(!title||!url){alert('નામ અને લિંક લખો.');return;}try{new URL(url)}catch(e){alert('યોગ્ય URL લખો.');return;}let m=getMaterials();m.push({title,url,desc});localStorage.setItem('umangMaterials',JSON.stringify(m));drawMaterials();document.getElementById('matTitle').value='';document.getElementById('matUrl').value='';document.getElementById('matDesc').value='';alert('સામગ્રી ઉમેરાઈ.');}
+function logout(){document.getElementById('adminPanel').classList.add('hidden');}
+drawMaterials();renderQ();
+</script>
+</body>
+</html>
