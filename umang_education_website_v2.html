@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#164b91">
+<meta name="description" content="ઉમંગ Education - ગુજરાતી અભ્યાસ સામગ્રી, પરીક્ષા, સ્કોલરશિપ અને કરિયર માર્ગદર્શન">
+<title>ઉમંગ Education</title>
+<style>
+:root{--bg:#f2f5fb;--surface:#fff;--soft:#eef3fb;--text:#17233c;--muted:#5a6b88;--primary:#164b91;--dark:#0f3669;--accent:#f59e0b;--border:#dde5f2;--shadow:0 4px 14px rgba(15,34,74,.07)}
+body.dark{--bg:#0d1424;--surface:#162036;--soft:#1e2b47;--text:#eef3fc;--muted:#9fb0ce;--primary:#2d6fd0;--dark:#1b4f9c;--accent:#fbbf24;--border:#273759;--shadow:0 4px 16px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Gujarati",sans-serif;line-height:1.55;transition:.2s}
+header{background:linear-gradient(135deg,var(--primary),var(--dark));color:white;padding:18px 16px 20px;border-radius:0 0 24px 24px;box-shadow:var(--shadow);position:sticky;top:0;z-index:5}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:50px;height:50px;border-radius:14px;background:#fff;color:#164b91;display:grid;place-items:center;font-size:27px;font-weight:bold}
+h1{font-size:22px;margin:0}header p{margin:3px 0 0;font-size:13px;opacity:.9}.theme{border:1px solid #ffffff66;background:#ffffff20;color:white;border-radius:12px;padding:9px 12px;font-size:17px}
+.search-wrap{position:relative;margin-top:14px}#search{width:100%;padding:13px 42px 13px 14px;border:0;border-radius:12px;font-size:15px;background:var(--surface);color:var(--text);outline:none}
+#clearSearch{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font-size:18px;display:none}
+main{max-width:960px;margin:auto;padding:16px 16px 100px}h2{font-size:19px;margin:18px 0 10px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card,.item,.panel{background:var(--surface);border:1px solid var(--border);border-radius:15px;box-shadow:var(--shadow)}.card{padding:17px 10px;text-align:center;cursor:pointer;transition:.15s}.card:hover,.item:hover{transform:translateY(-2px);border-color:var(--primary)}.card .emoji{font-size:31px;display:block}.card h3{margin:7px 0 0;font-size:14px}
+.item{padding:13px 14px;margin:9px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer}.item strong{font-size:14px}.pill{font-size:12px;background:var(--soft);color:var(--primary);padding:4px 9px;border-radius:20px;white-space:nowrap}
+button{font:inherit;cursor:pointer}.back,.primary,.secondary,.tab{border-radius:10px;padding:9px 13px;font-size:14px;font-weight:bold}.back{background:var(--soft);color:var(--text);border:1px solid var(--border)}.primary{background:var(--primary);color:white;border:0}.secondary,.tab{background:var(--soft);color:var(--primary);border:1px solid var(--border)}
+.panel{padding:15px;margin-top:13px}.tabs,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tab.active{background:var(--primary);color:white}.topic{padding-left:21px}.topic li{margin:7px 0}.check{display:flex;align-items:center;gap:9px;padding:9px;background:var(--soft);border-radius:9px;margin:7px 0}.check input{width:auto}
+.progress{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:9px 0 13px}.bar{height:100%;width:0;background:var(--primary);transition:.2s}
+.quiz-option{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--text)}.quiz-option.correct{background:#15803d;color:#fff}.quiz-option.wrong{background:#b91c1c;color:#fff}
+.hidden{display:none!important}.empty{text-align:center;padding:25px;color:var(--muted)}.small{font-size:13px}.notice{background:var(--soft);border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:13px;margin:12px 0}
+nav{position:fixed;bottom:0;left:0;width:100%;z-index:6;display:flex;justify-content:space-around;background:var(--surface);border-top:1px solid var(--border);padding:7px 3px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #00000010}
+nav button{border:0;background:transparent;color:var(--muted);font-size:12px;padding:5px 10px;border-radius:10px}nav button.active{color:var(--primary);background:var(--soft);font-weight:bold}
+a{color:var(--primary)}.footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0 5px}
+
+<style>
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.auth-field{display:block;width:100%;padding:11px 12px;margin:7px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)}
+.auth-label{font-size:13px;font-weight:bold}
+.admin-entry{display:flex;gap:8px;flex-wrap:wrap}
+.admin-entry input{flex:1;min-width:150px}
+#accountArea .panel{margin-top:12px}
+</style>
+
+</style>
+</head>
+<body>
+<header>
+ <div class="header-top">
+  <div class="brand"><div class="logo">ઉ</div><div><h1>ઉમંગ Education</h1><p>શિક્ષણથી સફળતા તરફ</p></div></div>
+  <button class="theme" id="themeBtn" aria-label="થીમ બદલો">🌙</button>
+ </div>
+ <div class="search-wrap"><input id="search" type="search" placeholder="🔍 ધોરણ, કોર્સ, ITI કે વિષય શોધો..." autocomplete="off"><button id="clearSearch" aria-label="શોધ સાફ કરો">✕</button></div>
+</header>
+<main>
+ <section id="home">
+  <h2>નમસ્તે વિદ્યાર્થી! 🙏</h2><p class="muted">આજે શું શીખવું છે?</p>
+  <h2>મુખ્ય વિભાગો</h2>
+  <div class="grid">
+   <div class="card" data-page="study"><span class="emoji">📖</span><h3>અભ્યાસ સામગ્રી</h3></div>
+   <div class="card" data-page="exam"><span class="emoji">📝</span><h3>પરીક્ષા</h3></div>
+   <div class="card" data-page="scholarship"><span class="emoji">🎓</span><h3>સ્કોલરશિપ</h3></div>
+   <div class="card" data-page="career"><span class="emoji">💼</span><h3>કરિયર</h3></div>
+  </div>
+  <h2>તમારો અભ્યાસ પસંદ કરો</h2>
+  <div class="grid">
+   <div class="card" data-page="school"><span class="emoji">🏫</span><h3>ધોરણ 1 થી 12</h3></div>
+   <div class="card" data-page="college"><span class="emoji">🎓</span><h3>કોલેજ</h3></div>
+   <div class="card" data-page="iti"><span class="emoji">🔧</span><h3>ITI</h3></div>
+   <div class="card" data-page="study"><span class="emoji">📚</span><h3>અન્ય અભ્યાસ</h3></div>
+  </div>
+  <div class="panel"><h3>✨ ઉમંગમાં આપનું સ્વાગત છે</h3><p class="muted small">અહીં અભ્યાસના વિષયો, નમૂના MCQ, રિવિઝન ચેકલિસ્ટ અને ઉપયોગી સરકારી પોર્ટલની લિંક્સ મળશે.</p></div>
+ </section>
+
+ <section id="study" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>📖 અભ્યાસ સામગ્રી</h2><div id="studyList"></div>
+ </section>
+ <section id="school" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>🏫 ધોરણ 1 થી 12</h2><div id="schoolList"></div>
+ </section>
+ <section id="college" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>🎓 કોલેજ કોર્સ</h2><div id="collegeList"></div>
+ </section>
+ <section id="iti" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>🔧 ITI કોર્સ</h2><div id="itiList"></div>
+ </section>
+ <section id="exam" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>📝 પરીક્ષા વિભાગ</h2>
+  <div class="panel"><h3>⚡ સામાન્ય જ્ઞાન MCQ પ્રેક્ટિસ</h3><p class="muted small">જવાબ પસંદ કરો અને તમારો સ્કોર જુઓ.</p><div id="quiz"></div></div>
+ </section>
+ <section id="scholarship" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>🎓 સ્કોલરશિપ ઉપયોગી લિંક્સ</h2>
+  <div class="item" data-url="https://www.digitalgujarat.gov.in/"><strong>Digital Gujarat Portal</strong><span class="pill">ખોલો ↗</span></div>
+  <div class="item" data-url="https://scholarships.gov.in/"><strong>National Scholarship Portal</strong><span class="pill">ખોલો ↗</span></div>
+  <p class="notice">અરજી કરવાની છેલ્લી તારીખ, પાત્રતા અને જરૂરી દસ્તાવેજો સત્તાવાર પોર્ટલ પર જ તપાસો. દરેક યોજના માટે નિયમો અલગ હોઈ શકે છે.</p>
+ </section>
+ <section id="career" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2>💼 કરિયર માર્ગદર્શન</h2><div id="careerList"></div>
+ </section>
+ <section id="detail" class="hidden">
+  <button class="back">← પાછા જાઓ</button><h2 id="detailTitle"></h2><p id="detailIntro" class="muted small"></p><div id="subItems"></div>
+  <div class="panel">
+   <h3>📘 વધારાનો અભ્યાસ</h3>
+   <div class="tabs">
+    <button class="tab active" data-tab="topics">મુખ્ય મુદ્દા</button><button class="tab" data-tab="imp">IMP પ્રશ્નો</button><button class="tab" data-tab="tips">સ્માર્ટ ટિપ્સ</button><button class="tab" data-tab="checklist">રિવિઝન ચેકલિસ્ટ</button>
+   </div>
+   <div id="extraContent"></div>
+   <div class="actions"><button class="primary" id="downloadNotes">⬇️ નોટ્સ ડાઉનલોડ</button><button class="secondary" id="openQuiz">📝 MCQ ટેસ્ટ</button></div>
+  </div>
+ </section>
+ <section id="searchResults" class="hidden"><button class="back">← પાછા જાઓ</button><h2>🔎 શોધ પરિણામો</h2><div id="searchList"></div></section>
+ <section id="account" class="hidden">
+  <button class="back">← પાછા જાઓ</button>
+  <h2>👤 વિદ્યાર્થી / એડમિન એકાઉન્ટ</h2>
+  <div id="accountArea" class="panel"></div>
+ </section>
+ <div class="footer">© <span id="year"></span> ઉમંગ Education • શીખતા રહો, આગળ વધતા રહો</div>
+</main>
+<nav>
+ <button class="active" data-page="home">🏠<br>હોમ</button><button data-page="study">📚<br>અભ્યાસ</button><button data-page="exam">📝<br>પરીક્ષા</button><button data-page="career">💼<br>કરિયર</button><button data-page="account">👤<br>એકાઉન્ટ</button>
+</nav>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const subjects={
+ "ધોરણ 1":["ગણિત","ગુજરાતી","અંગ્રેજી","પર્યાવરણ"],"ધોરણ 2":["ગણિત","ગુજરાતી","અંગ્રેજી","પર્યાવરણ"],
+ "ધોરણ 3":["ગણિત","ગુજરાતી","અંગ્રેજી","પર્યાવરણ"],"ધોરણ 4":["ગણિત","ગુજરાતી","અંગ્રેજી","પર્યાવરણ"],
+ "ધોરણ 5":["ગણિત","ગુજરાતી","અંગ્રેજી","પર્યાવરણ"],
+ "ધોરણ 6":["ગણિત","વિજ્ઞાન અને ટેકનોલોજી","સામાજિક વિજ્ઞાન","ગુજરાતી","હિન્દી","અંગ્રેજી","સંસ્કૃત"],
+ "ધોરણ 7":["ગણિત","વિજ્ઞાન અને ટેકનોલોજી","સામાજિક વિજ્ઞાન","ગુજરાતી","હિન્દી","અંગ્રેજી","સંસ્કૃત"],
+ "ધોરણ 8":["ગણિત","વિજ્ઞાન અને ટેકનોલોજી","સામાજિક વિજ્ઞાન","ગુજરાતી","હિન્દી","અંગ્રેજી","સંસ્કૃત"],
+ "ધોરણ 9":["ગણિત","વિજ્ઞાન","સામાજિક વિજ્ઞાન","ગુજરાતી","અંગ્રેજી","સંસ્કૃત / હિન્દી","કમ્પ્યુટર પરિચય"],
+ "ધોરણ 10":["ગણિત","વિજ્ઞાન","સામાજિક વિજ્ઞાન","ગુજરાતી","અંગ્રેજી","સંસ્કૃત / હિન્દી","કમ્પ્યુટર પરિચય"],
+ "ધોરણ 11":["ભૌતિકશાસ્ત્ર","રસાયણશાસ્ત્ર","જીવવિજ્ઞાન","ગણિત","નામાનાં મૂળતત્વો","વાણિજ્ય વ્યવસ્થા","અર્થશાસ્ત્ર","આંકડાશાસ્ત્ર","ગુજરાતી","અંગ્રેજી"],
+ "ધોરણ 12":["ભૌતિકશાસ્ત્ર","રસાયણશાસ્ત્ર","જીવવિજ્ઞાન","ગણિત","નામાનાં મૂળતત્વો","વાણિજ્ય વ્યવસ્થા","અર્થશાસ્ત્ર","આંકડાશાસ્ત્ર","ગુજરાતી","અંગ્રેજી","ઇતિહાસ","ભૂગોળ"]
+};
+const lists={
+ study:["પાઠ્યપુસ્તકો","નોટ્સ","પ્રશ્નપત્રો","પ્રેક્ટિકલ","MCQ પ્રશ્નો"],
+ school:Object.keys(subjects),
+ college:["BA","B.Com","B.Sc","BCA","BBA","B.Ed","MA","M.Com","M.Sc","MCA","MBA"],
+ iti:["HSI","Electrician","Fitter","COPA","Welder","Diesel Mechanic","Diploma"]
+};
+const quizData=[
+ {q:"ભારતની રાજધાની કઈ છે?",o:["મુંબઈ","નવી દિલ્હી","અમદાવાદ","જયપુર"],a:1},
+ {q:"ગુજરાતની રાજધાની કઈ છે?",o:["સુરત","વડોદરા","ગાંધીનગર","રાજકોટ"],a:2},
+ {q:"પાણીનું રાસાયણિક સૂત્ર શું છે?",o:["CO₂","O₂","H₂O","NaCl"],a:2},
+ {q:"ભારતનો રાષ્ટ્રીય પક્ષી કયો છે?",o:["કબૂતર","મોર","ગરુડ","કાગડો"],a:1},
+ {q:"સૂર્યમાળાનો સૌથી મોટો ગ્રહ કયો છે?",o:["પૃથ્વી","મંગળ","શનિ","ગુરુ"],a:3}
+];
+let previousPage="home",currentTitle="",currentTab="topics",quizIndex=0,score=0,answered=false;
+function show(page){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ $(page).classList.remove("hidden");
+ if(!["detail","searchResults"].includes(page))previousPage=page;
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page || (page==="detail"&&b.dataset.page===previousPage)));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function goBack(){show(previousPage==="detail"?"home":previousPage);}
+function makeItem(label,tag="વિગત →",fn){
+ const d=document.createElement("div");d.className="item";
+ const s=document.createElement("strong");s.textContent=label;
+ const b=document.createElement("span");b.className="pill";b.textContent=tag;
+ d.append(s,b);d.addEventListener("click",fn);return d;
+}
+function fillList(id,arr){$(id).replaceChildren(...arr.map(x=>makeItem(x,"ખોલો →",()=>openDetail(x))));}
+fillList("studyList",lists.study);fillList("schoolList",lists.school);fillList("collegeList",lists.college);fillList("itiList",lists.iti);
+["ગુજરાત પોલીસ ભરતી","આર્મી અગ્નિવીર","સરકારી નોકરીઓ","કોલેજ પછીની તકો"].forEach(x=>$("careerList").append(makeItem(x,"માહિતી →",()=>openDetail(x))));
+function openDetail(title){
+ currentTitle=title;previousPage=previousPage==="detail"?"home":previousPage;
+ $("detailTitle").textContent=title;$("detailIntro").textContent="આ વિભાગ માટે અભ્યાસની શરૂઆત કરો. નીચેના મુદ્દા સામાન્ય માર્ગદર્શન અને નમૂના છે.";
+ const arr=subjects[title]|| (title==="HSI"?["સ્વચ્છતા અને આરોગ્ય","વ્યક્તિગત સ્વચ્છતા","પીવાનું પાણી","ઘન કચરાનું સંચાલન","જંતુ નિયંત્રણ","સેનિટેશન પ્રેક્ટિકલ"]:title.startsWith("ધોરણ ")?[]:["પરિચય અને મૂળભૂત બાબતો","મુખ્ય વ્યાખ્યાઓ","મહત્વના મુદ્દા","પ્રેક્ટિસ પ્રશ્નો"]);
+ $("subItems").replaceChildren(...arr.map(x=>makeItem(x,"વિષય →",()=>openDetail(x))));
+ currentTab="topics";document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab==="topics"));
+ renderExtra();show("detail");
+}
+function renderExtra(){
+ const box=$("extraContent");box.replaceChildren();
+ if(currentTab==="topics"){
+  const ul=document.createElement("ul");ul.className="topic";
+  ["પાઠનો પરિચય અને હેતુ સમજો.","મુખ્ય વ્યાખ્યાઓ અને સૂત્રો લખો.","દરેક મુદ્દાનું ઉદાહરણ સાથે પુનરાવર્તન કરો.","અભ્યાસ પછી પોતે પ્રશ્નો ઉકેલો."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)});box.append(ul);
+ }else if(currentTab==="imp"){
+  ["આ વિષયનો મુખ્ય હેતુ શું છે?","ત્રણ મહત્વના મુદ્દા લખો.","એક ઉદાહરણ સાથે સમજાવો."].forEach((t,i)=>{const p=document.createElement("p");p.textContent=(i+1)+". "+t;box.append(p)});
+ }else if(currentTab==="tips"){
+  const ul=document.createElement("ul");ul.className="topic";
+  ["દરરોજ થોડો સમય નિયમિત અભ્યાસ કરો.","ટૂંકી નોંધો બનાવો.","જૂના પ્રશ્નપત્રોથી પ્રેક્ટિસ કરો.","સમજ ન પડે તે મુદ્દા શિક્ષકને પૂછો."].forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)});box.append(ul);
+ }else{
+  const tasks=["આજનો પાઠ વાંચ્યો","મુખ્ય મુદ્દાની નોંધ બનાવી","પ્રશ્નો ઉકેલ્યા","પાઠનું પુનરાવર્તન કર્યું"];
+  const key="umang-check-"+currentTitle;let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||"[]")}catch(e){}
+  const wrap=document.createElement("div");const bar=document.createElement("div");bar.className="progress";const fill=document.createElement("div");fill.className="bar";bar.append(fill);wrap.append(bar);
+  const label=document.createElement("p");label.className="small muted";wrap.append(label);
+  function update(){const n=wrap.querySelectorAll("input:checked").length;fill.style.width=(n/tasks.length*100)+"%";label.textContent=`${n} માંથી ${tasks.length} કામ પૂર્ણ`;}
+  tasks.forEach((t,i)=>{const l=document.createElement("label");l.className="check";const c=document.createElement("input");c.type="checkbox";c.checked=saved.includes(i);c.addEventListener("change",()=>{const vals=[...wrap.querySelectorAll("input")].map((x,j)=>x.checked?j:-1).filter(x=>x>=0);try{localStorage.setItem(key,JSON.stringify(vals))}catch(e){}update()});l.append(c,document.createTextNode(t));wrap.append(l)});box.append(wrap);update();
+ }
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{currentTab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));renderExtra()}));
+function downloadNotes(){
+ const text=`ઉમંગ Education\nવિષય: ${currentTitle}\n\nમુખ્ય મુદ્દા:\n- પાઠનો પરિચય અને હેતુ સમજો.\n- મુખ્ય વ્યાખ્યાઓ અને સૂત્રો લખો.\n- ઉદાહરણ સાથે પુનરાવર્તન કરો.\n\nIMP પ્રશ્નો:\n1. આ વિષયનો મુખ્ય હેતુ શું છે?\n2. ત્રણ મહત્વના મુદ્દા લખો.\n3. એક ઉદાહરણ સાથે સમજાવો.\n\nનોંધ: આ નમૂના નોટ્સ છે. તમારા સત્તાવાર પાઠ્યક્રમ પ્રમાણે ઉમેરો.`;
+ const blob=new Blob(["\ufeff",text],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="Umang-"+currentTitle.replaceAll(" ","_")+".txt";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+$("downloadNotes").addEventListener("click",downloadNotes);$("openQuiz").addEventListener("click",()=>{show("exam");startQuiz()});
+function startQuiz(){quizIndex=0;score=0;answered=false;renderQuiz()}
+function renderQuiz(){
+ const box=$("quiz");box.replaceChildren();
+ if(quizIndex>=quizData.length){const h=document.createElement("h3");h.textContent=`ટેસ્ટ પૂર્ણ! તમારો સ્કોર: ${score}/${quizData.length}`;const btn=document.createElement("button");btn.className="primary";btn.textContent="ફરી ટેસ્ટ આપો";btn.onclick=startQuiz;box.append(h,btn);return}
+ const q=quizData[quizIndex];const p=document.createElement("p");p.textContent=`પ્રશ્ન ${quizIndex+1}/${quizData.length}: ${q.q}`;box.append(p);
+ q.o.forEach((opt,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=opt;b.onclick=()=>{if(answered)return;answered=true;if(i===q.a){score++;b.classList.add("correct")}else{b.classList.add("wrong");box.querySelectorAll(".quiz-option")[q.a].classList.add("correct")}next.disabled=false};box.append(b)});
+ const next=document.createElement("button");next.className="primary";next.textContent=quizIndex===quizData.length-1?"પરિણામ જુઓ":"આગળનો પ્રશ્ન";next.disabled=true;next.style.marginTop="10px";next.onclick=()=>{quizIndex++;answered=false;renderQuiz()};box.append(next);
+}
+startQuiz();
+function searchItems(q){
+ const all=[...lists.school,...lists.college,...lists.iti,...lists.study,...["ગુજરાત પોલીસ ભરતી","આર્મી અગ્નિવીર","સરકારી નોકરીઓ","કોલેજ પછીની તકો"],...Object.values(subjects).flat()];
+ return [...new Set(all)].filter(x=>x.toLowerCase().includes(q.toLowerCase()));
+}
+$("search").addEventListener("input",()=>{
+ const q=$("search").value.trim();$("clearSearch").style.display=q?"block":"none";
+ if(!q){show(previousPage);return}
+ $("searchList").replaceChildren();const found=searchItems(q);
+ if(!found.length){const p=document.createElement("div");p.className="empty";p.textContent="કોઈ પરિણામ મળ્યું નથી."; $("searchList").append(p)}
+ else found.forEach(x=>$("searchList").append(makeItem(x,"ખોલો →",()=>{ $("search").value="";$("clearSearch").style.display="none";openDetail(x)})));
+ show("searchResults");
+});
+$("clearSearch").addEventListener("click",()=>{$("search").value="";$("clearSearch").style.display="none";show("home")});
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.page)));
+document.querySelectorAll(".back").forEach(b=>b.addEventListener("click",goBack));
+document.querySelectorAll("[data-url]").forEach(el=>el.addEventListener("click",()=>window.open(el.dataset.url,"_blank","noopener,noreferrer")));
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("dark");const dark=document.body.classList.contains("dark");$("themeBtn").textContent=dark?"☀️":"🌙";try{localStorage.setItem("umang-theme",dark?"dark":"light")}catch(e){}});
+try{if(localStorage.getItem("umang-theme")==="dark"){document.body.classList.add("dark");$("themeBtn").textContent="☀️"}}catch(e){}
+$("year").textContent=new Date().getFullYear();
+</script>
+
+<script id="account-system">
+(function(){
+ const area=document.getElementById("accountArea");
+ const STORE_USERS="umang_demo_users_v1", STORE_SESSION="umang_demo_session_v1", STORE_MATERIAL="umang_demo_material_v1";
+ const adminUser="admin", adminPass="Umang@123";
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function users(){try{return JSON.parse(localStorage.getItem(STORE_USERS)||"[]")}catch(e){return []}}
+ function session(){try{return JSON.parse(sessionStorage.getItem(STORE_SESSION)||"null")}catch(e){return null}}
+ function setSession(x){sessionStorage.setItem(STORE_SESSION,JSON.stringify(x));render()}
+ function materials(){try{return JSON.parse(localStorage.getItem(STORE_MATERIAL)||"[]")}catch(e){return []}}
+ function field(label,id,type="text"){return `<label class="auth-label" for="${id}">${label}</label><input class="auth-field" id="${id}" type="${type}" required>`}
+ function render(){
+  const s=session();
+  if(!s){
+   area.innerHTML=`<h3>વિદ્યાર્થી લોગિન</h3><p class="muted small">પહેલેથી એકાઉન્ટ હોય તો લોગિન કરો.</p>
+    ${field("મોબાઇલ નંબર અથવા ઇમેઇલ","loginId")}
+    ${field("પાસવર્ડ","loginPass","password")}
+    <div class="auth-actions"><button class="primary" id="studentLogin">લોગિન</button><button class="secondary" id="showRegister">નવું એકાઉન્ટ બનાવો</button></div>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+    <h3>🔐 એડમિન લોગિન</h3>${field("Admin Username","adminId")}${field("Admin Password","adminPassField","password")}
+    <button class="primary" id="adminLogin">Admin Login</button>
+    <p class="notice">ડેમો: Username <b>admin</b> અને Password <b>Umang@123</b>. આ ફક્ત પ્રોટોટાઇપ છે; જાહેર વેબસાઇટ માટે સુરક્ષિત સર્વર લોગિન જરૂરી છે.</p>
+    <div id="authMessage" class="small" aria-live="polite"></div>`;
+   document.getElementById("studentLogin").onclick=()=>{
+    const id=document.getElementById("loginId").value.trim().toLowerCase(),pw=document.getElementById("loginPass").value;
+    const u=users().find(x=>(x.email.toLowerCase()===id||x.phone===id)&&x.password===pw);
+    document.getElementById("authMessage").textContent=u?"લોગિન સફળ.": "વિગતો સાચી નથી અથવા એકાઉન્ટ બનાવેલું નથી.";
+    if(u)setSession({role:"student",name:u.name,email:u.email});
+   };
+   document.getElementById("showRegister").onclick=registerForm;
+   document.getElementById("adminLogin").onclick=()=>{
+    const id=document.getElementById("adminId").value.trim(),pw=document.getElementById("adminPassField").value;
+    if(id===adminUser&&pw===adminPass)setSession({role:"admin",name:"Administrator"});
+    else document.getElementById("authMessage").textContent="Admin username અથવા password ખોટો છે.";
+   };
+   return;
+  }
+  if(s.role==="admin"){
+   const ms=materials();
+   area.innerHTML=`<h3>🛠️ Admin Dashboard</h3><p>સ્વાગત, ${esc(s.name)}</p>
+    <div class="grid"><div class="card"><span class="emoji">👥</span><h3>${users().length} વિદ્યાર્થીઓ</h3></div><div class="card"><span class="emoji">📚</span><h3>${ms.length} સામગ્રી</h3></div></div>
+    <h3 style="margin-top:18px">અભ્યાસ સામગ્રી ઉમેરો</h3>
+    ${field("સામગ્રી / વિષયનું નામ","matTitle")}
+    ${field("લિંક (વૈકલ્પિક)","matUrl","url")}
+    <label class="auth-label" for="matDesc">ટૂંકી માહિતી</label><textarea class="auth-field" id="matDesc" rows="3"></textarea>
+    <button class="primary" id="addMaterial">સામગ્રી ઉમેરો</button>
+    <h3 style="margin-top:20px">ઉમેરેલી સામગ્રી</h3><div id="adminMaterials"></div>
+    <h3 style="margin-top:20px">વિદ્યાર્થી યાદી</h3><div id="adminStudents"></div>
+    <button class="secondary" id="logout">લોગઆઉટ</button>
+    <p class="notice">ડેમો એડમિન પેનલ: અહીં ઉમેરેલી માહિતી ફક્ત આ બ્રાઉઝરના localStorage માં રહે છે. બધા વિદ્યાર્થીઓને ઓનલાઇન દેખાડવા માટે backend/database જોડવું પડશે.</p>`;
+   document.getElementById("addMaterial").onclick=()=>{
+    const title=document.getElementById("matTitle").value.trim(),url=document.getElementById("matUrl").value.trim(),desc=document.getElementById("matDesc").value.trim();
+    if(!title){alert("સામગ્રીનું નામ લખો.");return}
+    if(url && !/^https?:\/\//i.test(url)){alert("લિંક https:// અથવા http:// થી શરૂ થવી જોઈએ.");return}
+    const next=materials();next.push({title,url,desc});localStorage.setItem(STORE_MATERIAL,JSON.stringify(next));render();
+   };
+   document.getElementById("adminMaterials").innerHTML=ms.length?ms.map((m,i)=>`<div class="item"><div><b>${esc(m.title)}</b><div class="small muted">${esc(m.desc||"")}</div>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">સામગ્રી ખોલો ↗</a>`:""}</div><button class="secondary" data-del="${i}">કાઢો</button></div>`).join(""):"હજુ સામગ્રી ઉમેરેલી નથી.";
+   document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const a=materials();a.splice(Number(b.dataset.del),1);localStorage.setItem(STORE_MATERIAL,JSON.stringify(a));render()});
+   document.getElementById("adminStudents").innerHTML=users().length?users().map(u=>`<div class="item"><span>${esc(u.name)}<br><small>${esc(u.email)} • ${esc(u.phone)}</small></span><span class="pill">વિદ્યાર્થી</span></div>`).join(""):"હજુ કોઈ વિદ્યાર્થી નોંધાયેલો નથી.";
+  }else{
+   area.innerHTML=`<h3>નમસ્તે, ${esc(s.name)}! 🎓</h3><p class="muted">તમારું વિદ્યાર્થી એકાઉન્ટ સફળતાપૂર્વક ખુલ્યું છે.</p><h3>ઉપલબ્ધ અભ્યાસ સામગ્રી</h3><div id="studentMaterials"></div><button class="secondary" id="logout">લોગઆઉટ</button>`;
+   const ms=materials();document.getElementById("studentMaterials").innerHTML=ms.length?ms.map(m=>`<div class="item"><div><b>${esc(m.title)}</b><div class="small muted">${esc(m.desc||"")}</div></div>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">ખોલો ↗</a>`:""}</div>`).join(""):"હાલમાં કોઈ સામગ્રી ઉપલબ્ધ નથી.";
+  }
+  document.getElementById("logout").onclick=()=>{sessionStorage.removeItem(STORE_SESSION);render()};
+ }
+ function registerForm(){
+  area.innerHTML=`<h3>📝 વિદ્યાર્થી રજિસ્ટ્રેશન</h3>${field("પૂરું નામ","regName")}${field("ઇમેઇલ","regEmail","email")}${field("મોબાઇલ નંબર","regPhone","tel")}${field("પાસવર્ડ (ઓછામાં ઓછા 6 અક્ષર)","regPassword","password")}<div class="auth-actions"><button class="primary" id="createAccount">એકાઉન્ટ બનાવો</button><button class="secondary" id="backLogin">લોગિન પર પાછા</button></div><p id="regMessage" class="small" aria-live="polite"></p>`;
+  document.getElementById("backLogin").onclick=render;
+  document.getElementById("createAccount").onclick=()=>{
+   const name=document.getElementById("regName").value.trim(),email=document.getElementById("regEmail").value.trim(),phone=document.getElementById("regPhone").value.trim(),password=document.getElementById("regPassword").value;
+   const msg=document.getElementById("regMessage");
+   if(!name||!email||!phone||password.length<6){msg.textContent="બધી વિગતો भरो. પાસવર્ડ ઓછામાં ઓછા 6 અક્ષરનો હોવો જોઈએ.";return}
+   const all=users();if(all.some(u=>u.email.toLowerCase()===email.toLowerCase()||u.phone===phone)){msg.textContent="આ ઇમેઇલ અથવા મોબાઇલથી એકાઉન્ટ પહેલેથી છે.";return}
+   all.push({name,email,phone,password});localStorage.setItem(STORE_USERS,JSON.stringify(all));setSession({role:"student",name,email});
+  };
+ }
+ window.addEventListener("DOMContentLoaded",render);
+ document.querySelectorAll('nav button[data-page="account"]').forEach(b=>b.addEventListener("click",render));
+})();
+</script>
+
+</body>
+</html>
